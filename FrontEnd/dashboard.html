@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play It Safe - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <img src="assets/bg-corners.png" class="bg-corners" alt="">
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-logo"><img src="assets/logo.png" alt="Play It Safe"></div>
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="results.html"><i class="fa-solid fa-chart-simple"></i> Results</a>
+                <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <div class="icon-wrapper">
+                        <svg class="cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <div>
+                        <h1>Hello, <span id="display-username">User</span>!</h1>
+                        <p>Your Learning Space</p>
+                    </div>
+                </div>
+                <div class="info-pill">
+                    <span><i class="fa-solid fa-laptop"></i> <span id="display-major">Major</span></span>
+                    <div class="divider"></div>
+                    <span><i class="fa-solid fa-chart-simple"></i> <span id="display-level">Level</span></span>
+                </div>
+            </div>
+            <div class="question-bank-banner">
+                <div class="icon-box"><i class="fa-solid fa-layer-group"></i></div>
+                <div><h3>Question Bank</h3><p>Questions are generated from faculty-approved PDFs</p></div>
+            </div>
+            <div class="subjects-grid">
+                <div class="available-subjects" id="availableZone">
+                    <h2><i class="fa-solid fa-grip-vertical" style="color: var(--dark-blue);"></i> Available Subjects</h2>
+                    <p class="subtitle">Drag a Subject to your dashboard</p>
+                </div>
+                <div class="my-subjects drop-zone" id="mySubjectsZone">
+                    <div class="my-subjects-header">
+                        <h2><i class="fa-solid fa-border-all" style="color: var(--primary);"></i> My Subjects</h2>
+                        <button id="addMaterialBtn" class="add-material-btn"><i class="fa-solid fa-plus"></i> Add</button>
+                    </div>
+                    <div class="empty-state"><i class="fa-solid fa-cloud-arrow-up"></i><p>Drop Subjects here to add them</p></div>
+                </div>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-links"><a href="#">About Us</a><a href="#">Support</a><a href="#">Privacy Policy</a><a href="#">Contact Us</a></div>
+            <p>Play It Safe. All rights reserved 2026 &copy;</p>
+        </footer>
+    </div>
+
+    <!-- Modal (نافذة إضافة مادة) -->
+    <div class="modal-overlay" id="addMaterialModal">
+        <div class="modal-content">
+            <h3><i class="fa-solid fa-book-medical"></i> Add New Material</h3>
+            
+            <div class="input-box">
+                <label>Select Level *</label>
+                <div class="custom-dropdown" id="modalLevelDropdown">
+                    <span class="selected-text">Select Level</span>
+                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    <ul class="dropdown-options">
+                        <li data-id="420260">Level 1</li>
+                        <li data-id="420250">Level 2</li>
+                        <li data-id="420240">Level 3</li>
+                        <li data-id="420230">Level 4</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="input-box" id="modalMaterialBox" style="display: none;">
+                <label>Select Material *</label>
+                <div class="custom-dropdown" id="modalMaterialDropdown">
+                    <span class="selected-text">Loading materials...</span>
+                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    <ul class="dropdown-options"></ul>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancelAddMaterial" class="btn-cancel">Cancel</button>
+                <button id="confirmAddMaterial" class="btn-confirm">Add to My Subjects</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

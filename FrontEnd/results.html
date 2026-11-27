@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play It Safe - Results</title>
+    <link rel="stylesheet" href="css/results.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <img src="assets/bg-corners.png" class="bg-corners" alt="">
+
+    <div class="page-container">
+        
+        <nav class="navbar">
+            <div class="nav-logo">
+                <img src="assets/logo.png" alt="Play It Safe">
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#" class="active"><i class="fa-solid fa-chart-simple"></i> Results</a>
+                <div class="divider"></div>
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="results-card">
+            
+            <!-- الكأس (ضفنا له id عشان نخفيه لو رسب) -->
+            <div class="trophy-container" id="trophy-container">
+                <img src="assets/trophy.png" alt="Trophy" class="trophy-img" onerror="this.style.display='none'">
+            </div>
+
+            <!-- العنوان -->
+            <h1 class="main-title" id="main-title">Congratulations!</h1>
+            <p class="sub-title" id="sub-title">You have successfully completed the quiz!</p>
+
+            <!-- صندوق الدرجة -->
+            <div class="score-box">
+                <div class="score-number" id="score-display">
+                    <span class="score-purple">0</span><span class="score-black">/10</span>
+                </div>
+                <div class="score-label">Your Score</div>
+            </div>
+
+            <!-- الإحصائيات -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <i class="fa-solid fa-circle-check correct-icon"></i>
+                    <div class="stat-text">
+                        <span class="stat-num" id="correct-count">0</span>
+                        <span class="stat-label">Correct Answers</span>
+                    </div>
+                </div>
+                
+                <div class="stat-divider"></div>
+                
+                <div class="stat-item">
+                    <i class="fa-solid fa-circle-xmark wrong-icon"></i>
+                    <div class="stat-text">
+                        <span class="stat-num" id="wrong-count">0</span>
+                        <span class="stat-label">Wrong Answers</span>
+                    </div>
+                </div>
+                
+                <div class="stat-divider"></div>
+                
+                <div class="stat-item">
+                    <i class="fa-regular fa-clock time-icon"></i>
+                    <div class="stat-text">
+                        <span class="stat-num">02:45</span>
+                        <span class="stat-label">Time Taken</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-container">
+                <button class="btn-back" onclick="window.location.href='dashboard.html'">
+                    <i class="fa-solid fa-house"></i> Back to Dashboard
+                </button>
+                <button class="btn-try-again" onclick="window.location.href='quiz.html'">
+                    <i class="fa-solid fa-rotate-right"></i> Try Again
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/results.js"></script>
+</body>
+</html>

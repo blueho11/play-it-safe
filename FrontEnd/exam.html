@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play It Safe - Exam</title>
+    <link rel="stylesheet" href="css/exam.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <img src="assets/bg-corners.png" class="bg-corners" alt="">
+
+    <div class="page-container">
+        
+        <nav class="navbar">
+            <div class="nav-logo">
+                <img src="assets/logo.png" alt="Play It Safe">
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="results.html"><i class="fa-solid fa-chart-simple"></i> Results</a>
+                <div class="divider"></div>
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="quiz-card" id="quizCard">
+            
+            <button class="close-btn" onclick="window.location.href='dashboard.html'">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="quiz-layout">
+                
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <i class="fa-solid fa-clipboard-list"></i> Question <span id="total-questions-badge">(5)</span>
+                    </div>
+                    <ul class="question-list" id="sidebar-list"></ul>
+                </aside>
+
+                <section class="main-content">
+                    <!-- لوحة الرسم -->
+                    <canvas id="drawingCanvas"></canvas>
+
+                    <div class="top-bar">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="timer">
+                            <i class="fa-regular fa-clock"></i> <span id="time-display">20:00</span>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question-header">
+                            <span class="q-badge" id="current-q-badge">Q1</span>
+                            <h2 id="question-text">Loading...</h2>
+                        </div>
+                        <div class="options" id="options-container"></div>
+                    </div>
+
+                    <div class="bottom-actions">
+                        <button class="btn-prev" id="prevBtn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                        <button class="btn-next" id="nextBtn">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </section>
+
+                <aside class="tools">
+                    <button class="tool-btn" data-tool="pen"><i class="fa-solid fa-pen"></i></button>
+                    <button class="tool-btn" data-tool="eraser"><i class="fa-solid fa-eraser"></i></button>
+                    <button class="tool-btn" data-tool="note"><i class="fa-solid fa-note-sticky"></i></button>
+                    <!-- غيرنا الأيقونة دي عشان متبقاش شكلها سهم -->
+                    <button class="tool-btn" data-tool="highlighter"><i class="fa-solid fa-marker"></i></button>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/exam.js"></script>
+</body>
+</html>

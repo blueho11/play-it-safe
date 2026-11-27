@@ -1,0 +1,264 @@
+:root {
+    --primary: #7b51d3;
+    --dark-blue: #0b1535;
+    --bg-color: #f8f8fc;
+    --text-gray: #888888;
+    --hover-bg: #D9CCF5; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden; 
+}
+
+.bg-corners {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2; 
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto; 
+}
+
+.logo {
+    margin-bottom: 50px; 
+}
+.logo img {
+    height: 70px;
+    width: auto;
+}
+
+.header-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cap-svg {
+    width: 110px;
+    height: 110px;
+    color: var(--dark-blue);
+    stroke-width: 2; 
+}
+
+.header-text h1 {
+    font-size: 42px;
+    color: var(--dark-blue);
+    font-weight: 700;
+    letter-spacing: -1px; 
+    margin-bottom: 2px;
+}
+.header-text p {
+    font-size: 20px;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.form-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-box {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 12px; 
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 65px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); 
+    border: 1px solid #f0f0f0;
+    position: relative;
+}
+
+.input-box i {
+    color: var(--primary);
+    font-size: 18px; 
+    margin-right: 15px;
+}
+
+.input-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    color: var(--dark-blue);
+    background: transparent;
+    font-weight: 500;
+    height: 100%;
+}
+
+.input-box input::placeholder {
+    color: var(--text-gray);
+    font-weight: 400;
+}
+
+/* القائمة المخصصة */
+.custom-dropdown {
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-dropdown .selected-text {
+    width: 100%;
+    font-size: 18px;
+    color: var(--text-gray);
+    font-weight: 400;
+}
+
+.custom-dropdown .selected-text.has-value {
+    color: var(--dark-blue);
+    font-weight: 500;
+}
+
+.custom-dropdown .arrow-icon {
+    color: var(--dark-blue);
+    font-size: 16px;
+    margin-right: 0;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-options {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    list-style: none;
+    padding: 10px 0;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.custom-dropdown.open .dropdown-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-dropdown.open .arrow-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-options li {
+    padding: 15px 20px;
+    font-size: 16px;
+    color: var(--text-gray);
+    font-weight: 400;
+    transition: 0.2s;
+}
+
+.dropdown-options li:hover {
+    background-color: var(--hover-bg);
+    color: var(--dark-blue);
+    font-weight: 500;
+}
+
+/* أزرار الاختيار (Student / Admin) */
+.role-selector {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e5dbff;
+    background: #ffffff;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-gray);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.role-btn.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #f8f8fc;
+    box-shadow: 0 4px 15px rgba(123, 81, 211, 0.1);
+}
+
+.role-btn:hover:not(.active) {
+    border-color: #c2b0e8;
+}
+
+.submit-wrapper {
+    display: flex;
+    justify-content: flex-end; 
+    margin-top: 15px;
+}
+
+.submit-btn {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(123, 81, 211, 0.3);
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #6a42c0;
+    transform: translateY(-2px);
+}

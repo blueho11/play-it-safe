@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play It Safe - Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <img src="assets/bg-corners.png" class="bg-corners" alt="">
+
+    <div class="page-container">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-logo">
+                <img src="assets/logo.png" alt="Play It Safe">
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="results.html"><i class="fa-solid fa-chart-simple"></i> Results</a>
+                <div class="divider"></div>
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- الكارت الأبيض الكبير -->
+        <main class="admin-card">
+
+            <!-- القسم الشمال -->
+            <div class="left-main">
+
+                <!-- الصف العلوي -->
+                <div class="top-row">
+                    <!-- رفع الملف -->
+                    <div class="upload-section">
+                        <h2 class="main-title">Admin-Upload Quiz</h2>
+                        <div class="upload-box" id="uploadBox">
+                            <input type="file" id="adminPdf" hidden accept=".pdf, image/*">
+                            <div class="pdf-icon">
+                                <svg width="50" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <text x="12" y="16" font-size="5" font-weight="bold" font-family="Poppins"
+                                        fill="var(--primary)" stroke="none" text-anchor="middle">PDF</text>
+                                </svg>
+                            </div>
+                            <h4 id="uploadText">Upload PDF or Image</h4>
+                            <p>Supported: PDF, JPG, PNG</p>
+                            
+                            <button id="extractAiBtn" style="display:none; margin-top: 15px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Extract with AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- تفاصيل الاختبار -->
+                    <div class="details-section">
+                        <h3 class="section-title"><i class="fa-solid fa-circle-info"></i> Quiz Details</h3>
+                        
+                        <div class="form-grid">
+                            <!-- 1. Level -->
+                            <div class="input-box">
+                                <label>Level <span>*</span></label>
+                                <div class="custom-dropdown" id="levelDropdown">
+                                    <span class="selected-text">Select</span>
+                                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                    <ul class="dropdown-options">
+                                        <li data-id="420260">Level 1</li>
+                                        <li data-id="420250">Level 2</li>
+                                        <li data-id="420240">Level 3</li>
+                                        <li data-id="420230">Level 4</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- 2. Major -->
+                            <div class="input-box">
+                                <label>Major <span>*</span></label>
+                                <div class="custom-dropdown" id="majorDropdown">
+                                    <span class="selected-text">Select</span>
+                                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                    <ul class="dropdown-options">
+                                        <li data-id="1">Computer Science (Cs)</li>
+                                        <li data-id="2">Business information system (IS)</li>
+                                        <li data-id="3">Business management Arabic (BMA)</li>
+                                        <li data-id="4">Business management English (BME)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- 3. Subject -->
+                            <div class="input-box">
+                                <label>Subject <span>*</span></label>
+                                <div class="custom-dropdown" id="subjectDropdown">
+                                    <span class="selected-text">Select Level and Major First</span>
+                                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                    <ul class="dropdown-options"></ul>
+                                </div>
+                            </div>
+
+                            <!-- 4. Course Code -->
+                            <div class="input-box">
+                                <label>Course Code</label>
+                                <input type="text" placeholder="Auto-filled" id="courseCodeInput" readonly
+                                    style="background-color: #f8f8fc; cursor: not-allowed;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider-line"></div>
+
+                <!-- الصف السفلي -->
+                <div class="bottom-row">
+                    <div class="question-section">
+                        <div class="input-box">
+                            <label>Question</label>
+                            <textarea placeholder="Enter your question here..."></textarea>
+                        </div>
+
+                        <div class="options-header">
+                            <label>Options</label>
+                        </div>
+
+                        <!-- حاوية الاختيارات (مع الـ Radio Buttons) -->
+                        <div class="options-list" id="optionsList">
+                            <!-- Option A -->
+                            <div class="opt-row">
+                                <input type="radio" name="correct_answer" value="" style="margin-right: 10px; transform: scale(1.5); accent-color: var(--primary); cursor: pointer;">
+                                <span class="opt-letter">A</span>
+                                <input type="text" placeholder="Option A" class="opt-text">
+                                <button class="del-btn"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <!-- Option B -->
+                            <div class="opt-row">
+                                <input type="radio" name="correct_answer" value="" style="margin-right: 10px; transform: scale(1.5); accent-color: var(--primary); cursor: pointer;">
+                                <span class="opt-letter">B</span>
+                                <input type="text" placeholder="Option B" class="opt-text">
+                                <button class="del-btn"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <!-- Option C -->
+                            <div class="opt-row">
+                                <input type="radio" name="correct_answer" value="" style="margin-right: 10px; transform: scale(1.5); accent-color: var(--primary); cursor: pointer;">
+                                <span class="opt-letter">C</span>
+                                <input type="text" placeholder="Option C" class="opt-text">
+                                <button class="del-btn"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <!-- Option D -->
+                            <div class="opt-row">
+                                <input type="radio" name="correct_answer" value="" style="margin-right: 10px; transform: scale(1.5); accent-color: var(--primary); cursor: pointer;">
+                                <span class="opt-letter">D</span>
+                                <input type="text" placeholder="Option D" class="opt-text">
+                                <button class="del-btn"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="opt-actions">
+                            <button class="btn-add-opt" id="addOptBtn"><i class="fa-solid fa-plus"></i> Add Option</button>
+                            <button class="btn-add-q" id="addQBtn"><i class="fa-solid fa-plus"></i> Add Question</button>
+                        </div>
+                    </div>
+
+                    <div class="answer-section">
+                        <div class="input-box">
+                            <label>Correct Answer <span>*</span></label>
+                            <input type="text" placeholder="Enter Correct Answer" readonly style="background-color: #f8f8fc; cursor: not-allowed;" id="displayCorrectAnswer">
+                        </div>
+
+                        <div class="input-box">
+                            <label>Difficulty Level</label>
+                            <div class="toggle-group" id="difficultyGroup">
+                                <button class="toggle-btn">Easy</button>
+                                <button class="toggle-btn">Medium</button>
+                                <button class="toggle-btn active">Hard</button>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Question Type</label>
+                            <div class="toggle-group" id="typeGroup">
+                                <button class="type-btn active">Multiple Choice</button>
+                                <button class="type-btn">True / False</button>
+                                <button class="type-btn">Essay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- القسم اليمين -->
+            <div class="right-sidebar">
+                <div class="list-container">
+                    <div class="list-header">
+                        <i class="fa-solid fa-list-ul"></i> Question List (<span id="q-count">0</span>)
+                    </div>
+                    <div class="list-body" id="questionList">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-file-circle-plus"></i>
+                            <h4>No Questions Added Yet</h4>
+                            <p>Upload a file or add questions to see them there.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-save" id="saveQuestionsBtn">Save</button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

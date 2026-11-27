@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play It Safe - Setup</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <img src="assets/bg-corners.png" class="bg-corners" alt="">
+    <div class="container">
+        <div class="logo"><img src="assets/logo.png" alt="Play It Safe Logo"></div>
+        <div class="header-section">
+            <div class="icon-wrapper">
+                <svg class="cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="header-text">
+                <h1>Welcome to Play It Safe!</h1>
+                <p>Tell us about yourself to get started</p>
+            </div>
+        </div>
+        <form id="setupForm" class="form-section">
+            <div class="form-row">
+                <div class="input-box"><i class="fa-solid fa-user"></i><input type="text" id="username" placeholder="Full Name" required></div>
+                <div class="input-box"><i class="fa-solid fa-id-card"></i><input type="text" id="studentId" placeholder="University ID" required></div>
+            </div>
+            
+            <div class="form-row" id="studentFieldsRow">
+                <div class="custom-dropdown input-box" id="levelDropdown">
+                    <i class="fa-solid fa-chart-simple"></i><span class="selected-text">Level</span><i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    <ul class="dropdown-options">
+                        <li data-id="420260">Level 1</li>
+                        <li data-id="420250">Level 2</li>
+                        <li data-id="420240">Level 3</li>
+                        <li data-id="420230">Level 4</li>
+                    </ul>
+                </div>
+                <div class="custom-dropdown input-box" id="majorDropdown">
+                    <i class="fa-solid fa-book-open"></i><span class="selected-text">Major</span><i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    <ul class="dropdown-options">
+                        <li data-id="1">Computer Science (CS)</li>
+                        <li data-id="2">Business information system (IS)</li>
+                        <li data-id="3">Business management Arabic (BMA)</li>
+                        <li data-id="4">Business management English (BME)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- أزرار الاختيار (Student / Admin) -->
+            <div class="role-selector">
+                <button type="button" class="role-btn active" id="btnStudent" data-role="student">
+                    <i class="fa-solid fa-user-graduate"></i> Student
+                </button>
+                <button type="button" class="role-btn" id="btnAdmin" data-role="admin">
+                    <i class="fa-solid fa-user-shield"></i> Admin
+                </button>
+            </div>
+
+            <div class="submit-wrapper"><button type="submit" class="submit-btn">Submit <i class="fa-solid fa-arrow-right"></i></button></div>
+        </form>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

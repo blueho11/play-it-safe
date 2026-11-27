@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play It Safe - Create Quiz</title>
+    <link rel="stylesheet" href="css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <img src="assets/bg-corners.png" class="bg-corners" alt="">
+    <div class="page-container">
+        <nav class="navbar">
+            <div class="nav-logo"><img src="assets/logo.png" alt="Play It Safe"></div>
+            <div class="nav-links"><a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a><a href="#"><i class="fa-solid fa-chart-simple"></i> Results</a><div class="profile-icon"><i class="fa-solid fa-user"></i></div></div>
+        </nav>
+        <main class="main-card">
+            <div class="header-section"><h1>Create Your Quiz</h1><p>Choose your mode and customize your quiz settings</p></div>
+            <div class="mode-selection">
+                <div class="mode-card active" id="practiceMode"><div class="mode-content"><i class="fa-solid fa-clipboard-list mode-icon"></i><div><h3>Practice</h3><p>Train with random questions</p></div></div><div class="radio-btn"><div class="radio-inner"></div></div></div>
+                <div class="mode-card" id="examMode"><div class="mode-content"><i class="fa-solid fa-trophy mode-icon"></i><div><h3>Exam</h3><p>Train with random questions</p></div></div><div class="radio-btn"><div class="radio-inner"></div></div></div>
+            </div>
+            <div class="settings-list">
+                <div class="setting-row">
+                    <div class="setting-info"><i class="fa-solid fa-clock setting-icon"></i><div><h4>Timer</h4><p>Set a time limit for the quiz (optional)</p></div></div>
+                    <div class="custom-dropdown" id="timerDropdown">
+                        <span class="selected-text">Select</span><i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        <ul class="dropdown-options"><li data-value="15">15 Minutes</li><li data-value="30">30 Minutes</li><li data-value="60">60 Minutes</li></ul>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info"><i class="fa-solid fa-chart-simple setting-icon"></i><div><h4>Difficulty Level</h4><p>Choose the appropriate level</p></div></div>
+                    <div class="difficulty-buttons"><button class="diff-btn active">Easy</button><button class="diff-btn">Medium</button><button class="diff-btn">Hard</button></div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info"><i class="fa-solid fa-list-ul setting-icon"></i><div><h4>Number of Questions</h4><p>Select how many questions you want</p></div></div>
+                    <div class="custom-dropdown" id="questionsDropdown">
+                        <span class="selected-text">Select</span><i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        <ul class="dropdown-options"><li data-value="5">5</li><li data-value="10">10</li><li data-value="15">15</li><li data-value="20">20</li><li data-value="30">30</li></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="upload-area" id="uploadArea"><input type="file" id="fileInput" accept=".pdf" hidden><div class="pdf-icon-wrapper"><i class="fa-solid fa-file-pdf"></i></div><h4>Upload PDF</h4><p>Upload course material to generate questions</p></div>
+            <div class="generate-wrapper"><button class="generate-btn">Generate Quiz <i class="fa-solid fa-arrow-right"></i></button></div>
+        </main>
+    </div>
+    <script src="js/quiz.js"></script>
+</body>
+</html>
